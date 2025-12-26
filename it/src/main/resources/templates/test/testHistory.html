@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .img-back {
+            background-image: url("/img/aimyon2.png");
+            height: 100vh;
+            width: 100%;
+            z-index: -99;
+            position: absolute;
+            top: 0px;
+            left: 0px;
+        }
+        /* 배경화면 필터 씌우려면 이렇게 가상요소 사용 */
+        .img-back::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            opacity: 0.1;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <span class="img-back"></span>
+    <h2 style="color: white;">[ Java 시험 응시 결과 ]</h2>
+
+    <div>
+        <a th:href="@{/test/history(sortCategory='date')}">응시일순</a> |
+        <a th:href="@{/test/history(sortCategory='name')}">이름순</a> |
+        <a th:href="@{/test/history(sortCategory='score')}">성적순</a>
+    </div>
+    <table class="table mt-3">
+        <colgroup>
+            <col style="width: 10%">
+            <col style="width: 15%">
+            <col style="width: 5%">
+            <col style="width: 5%">
+            <col style="width: 5%">
+            <col style="width: 10%">
+            <col style="width: 10%">
+            <col style="width: 10%">
+            <col style="width: 10%">
+            <col style="width: 15%">
+            <col style="width: 5%">
+        </colgroup>
+        <tr>
+            <th>이름</th>
+            <th>메일</th>
+            <th>1번</th>
+            <th>2번</th>
+            <th>3번</th>
+            <th>4번</th>
+            <th>5번</th>
+            <th>점수<th>
+            <th>응시일</th>
+            <th>결과</th>
+            <th>삭제</th>
+        </tr>
+        <tr th:each="testHistory : ${testHistoryList}">
+            <th th:text="${testHistory.userName}">이름</th>
+            <th th:text="${testHistory.mailAddress}">메일</th>
+            <th th:text="${testHistory.answerOne}">1번</th>
+            <th th:text="${testHistory.answerTwo}">2번</th>
+            <th th:text="${testHistory.answerThree}">3번</th>
+            <th th:text="${testHistory.answerFour}">4번</th>
+            <th th:text="${testHistory.answerFive}">5번</th>
+            <th th:text="${testHistory.score}">점수<th>
+            <th th:text="${#temporals.format(testHistory.testDate, 'yyyy-MM-dd HH:mm')}">응시일</th>
+            <th th:text="${testHistory.isPass eq 1 ? 'Pass' : 'Fail'}">결과</th>
+            <th style="cursor: pointer"><a th:href="@{/test/remove(mailAddress=${testHistory.mailAddress})}">X</a></th>
+        </tr>
+    </table>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

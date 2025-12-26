@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .img-back {
+            background-image: url("/img/aimyon3.png");
+            background-size: cover;
+            height: 100vh;
+            width: 100%;
+            z-index: -99;
+            position: absolute;
+            top: 0px;
+            left: 0px;
+        }
+        #contain-box {
+            margin: 5px auto;
+            background-color: white;
+            border: 1px solid black;
+            border-radius: 5px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 900px;
+        }
+        .radio-form {
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <span class="img-back"></span>
+    <h2 class="text-center">[ 응시정보 삭제 ]</h2>
+
+    <div id="contain-box" class="mt-3">
+        <form th:action="@{/test/remove}" method="post" th:object="${testHistory}" id="formTag">
+            <div>
+                <h5>응시자 정보</h5>
+                <p th:text="|이름 : *{userName}|"></p>
+                <p th:text="|이메일 : *{mailAddress}|"></p>
+                <p th:text="|응시일자 : *{testDate}|"></p>
+                <div>
+                    <label>비밀번호 입력: </label>
+                    <input type="text" id="checkPassword">
+                </div>
+                <input type="hidden" id="mailAddress" name="mailAddress" th:value="*{mailAddress}">
+                <input type="hidden" id="password"  name="password" th:value="*{password}">
+            </div>
+            <button type="button" id="deleteBtn">삭제</button>
+        </form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+
+        document.getElementById('deleteBtn').addEventListener('click', (e) => {
+
+            e.preventDefault();
+
+            const inputPassword = document.getElementById('checkPassword').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (inputPassword != password) {
+                alert("비밀번호가 다릅니다.");
+                return;
+            }
+
+            document.getElementById('formTag').submit();
+        });
+
+
+        function isNull(value) {
+
+            if (value == null || value == undefined) {
+                return true;
+            }
+
+            if (value == '') {
+                return true;
+            }
+
+            return false;
+        }
+    </script>
+</body>
+</html>
